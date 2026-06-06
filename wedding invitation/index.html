@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikah Invitation - S. Shaikshavali & S. Noorjahan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #dfb15b;
+            --dark-gold: #c5963f;
+            --text-dark: #333333;
+            --bg-cream: #fffbf7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-dark);
+            background-color: var(--bg-cream);
+            line-height: 1.8;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* LOCK SCROLLING WHEN CLOSED */
+        body.locked {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* SCREEN BLUR EFFECT */
+        .main-blur-wrapper {
+            transition: filter 0.8s ease-in-out, opacity 0.8s ease-in-out;
+            filter: blur(20px);
+            opacity: 0.3;
+            padding: 20px 10px;
+            max-width: 100%;
+        }
+
+        body.unlocked .main-blur-wrapper {
+            filter: blur(0px);
+            opacity: 1;
+        }
+
+        /* TOUCH TO OPEN OVERLAY SCREEN */
+        .gatekeeper-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 251, 247, 0.65);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .gatekeeper-overlay.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .open-card {
+            background: #ffffff;
+            padding: 50px 30px;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(197, 150, 63, 0.3);
+            border: 2px solid var(--gold);
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        .open-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--dark-gold);
+            margin-bottom: 12px;
+        }
+
+        .open-card p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .btn-open {
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(197, 150, 63, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-open:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(197, 150, 63, 0.6);
+        }
+
+        /* MUSIC FLOATING CONTROL BUTTON */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+            visibility: hidden; /* Hidden until invite is opened */
+            opacity: 0;
+        }
+
+        .music-control.show {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Main Premium Invitation Layout Card */
+        .invitation-card {
+            max-width: 700px;
+            margin: 20px auto 40px auto;
+            background: #ffffff;
+            padding: 90px 40px 30px 40px;
+            border-radius: 4px;
+            position: relative;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(223, 177, 91, 0.15);
+        }
+
+        /* Chandelier placements matching 21860.jpg */
+        .chandelier-container {
+            display: flex;
+            justify-content: space-between;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 0 40px;
+            pointer-events: none;
+        }
+
+        .chandelier-img {
+            width: 100px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* Calligraphy Text Graphic matching 21862.jpg */
+        .bismillah-img {
+            max-width: 280px;
+            width: 70%;
+            height: auto;
+            margin: 20px auto 25px auto;
+            display: block;
+        }
+
+        .blessings-text {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: #555;
+            margin-bottom: 8px;
+            padding: 0 10px;
+        }
+
+        .invitation-line {
+            font-size: 1.2rem;
+            margin: 25px 0 35px 0;
+            color: #111;
+        }
+
+        /* Couple Names Typography */
+        .couple-names {
+            margin: 35px 0;
+        }
+
+        .name {
+            font-family: 'Alex Brush', cursive;
+            font-size: 3.6rem;
+            color: #222222;
+            display: inline-block;
+            margin: 5px 0;
+        }
+
+        .degree {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: #555;
+            letter-spacing: 0.5px;
+        }
+
+        .ampersand {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            color: var(--dark-gold);
+            display: block;
+            margin: 10px 0;
+        }
+
+        .nikah-announcement {
+            font-style: italic;
+            font-size: 1.25rem;
+            margin: 30px 0 5px 0;
+            color: #222;
+        }
+
+        .date-highlight {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        /* Live Countdown Widget */
+        .countdown-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 25px auto;
+            max-width: 420px;
+        }
+
+        .countdown-box {
+            flex: 1;
+            background: #fffdfb;
+            border: 1px solid rgba(223, 177, 91, 0.2);
+            padding: 8px;
+            border-radius: 4px;
+        }
+
+        .countdown-box span {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark-gold);
+        }
+
+        .countdown-box label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #777;
+        }
+
+        .heading-rings {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 25px 0;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Calendar Badge Layout */
+        .calendar-badge {
+            margin: 20px auto;
+            max-width: 420px;
+        }
+
+        .month-header {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.35rem;
+            letter-spacing: 6px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .date-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-top: 2px solid #222;
+            border-bottom: 2px solid #222;
+            padding: 8px 0;
+        }
+
+        .day-name {
+            font-size: 1.35rem;
+            letter-spacing: 2px;
+            padding-right: 15px;
+            border-bottom: 1px solid #222;
+        }
+
+        .day-number {
+            font-size: 3.6rem;
+            font-weight: bold;
+            line-height: 1;
+            padding: 0 20px;
+        }
+
+        .time-label {
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            padding-left: 15px;
+            border-bottom: 1px solid #222;
+        }
+
+        .year-footer {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 4px;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        .location-marker {
+            font-size: 1.15rem;
+            font-weight: bold;
+            margin-top: 25px;
+            letter-spacing: 2px;
+        }
+
+        .venue-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-top: 5px;
+            color: #111;
+        }
+
+        .venue-city {
+            font-size: 1.25rem;
+            color: #444;
+            margin-bottom: 30px;
+        }
+
+        /* Maps Nav Button Link */
+        .btn-gmaps {
+            display: inline-block;
+            background-color: #222;
+            color: #fff;
+            padding: 13px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .btn-gmaps:hover {
+            background-color: var(--dark-gold);
+            transform: translateY(-2px);
+        }
+
+        /* Footer Image Framework layout */
+        .bottom-art-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            align-items: flex-end;
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        /* Left Pink Floral Element matching 21861.jpg */
+        .left-floral-pane {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Right Couple Arch Element matching 21863.jpg */
+        .right-couple-pane {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            .invitation-card { padding: 70px 20px 15px 20px; }
+            .chandelier-img { width: 75px; }
+            .name { font-size: 2.5rem; }
+            .day-number { font-size: 2.6rem; padding: 0 10px; }
+            .day-name, .time-label { font-size: 0.95rem; padding-right: 8px; padding-left: 8px; }
+            .month-header { font-size: 1.1rem; }
+            .year-footer { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body class="locked">
+
+    <audio id="bgMusic" loop>
+        <source src="song.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="music-control" id="musicBtn" onclick="toggleMusic()">🔊</div>
+
+    <div class="gatekeeper-overlay" id="invitationGate">
+        <div class="open-card">
+            <h2>Nikah Invitation</h2>
+            <p>S. Shaikshavali & S. Noorjahan</p>
+            <button class="btn-open" onclick="revealInvitation()">Open Invitation</button>
+        </div>
+    </div>
+
+    <div class="main-blur-wrapper" id="contentWrapper">
+        <div class="invitation-card">
+            
+            <div class="chandelier-container">
+                <img src="21860.jpg" alt="Chandelier Left" class="chandelier-img">
+                <img src="21860.jpg" alt="Chandelier Right" class="chandelier-img">
+            </div>
+
+            <img src="21862.jpg" alt="Bismillah Calligraphy" class="bismillah-img">
+            
+            <p class="blessings-text">In the name of "Allah"</p>
+            <p class="blessings-text">the most Beneficent & merciful</p>
+            <p class="blessings-text">Oh Allah guide this marriage to best of</p>
+            <p class="blessings-text">understanding, Happiness & Success. Aameen</p>
+            
+            <p class="invitation-line">With the blessings of the Almighty, we cordially invite you to our Nikah ceremony</p>
+
+            <div class="couple-names">
+                <div>
+                    <span class="name">S. Shaikshavali</span>
+                    <span class="degree">(Automobile Engineering)</span>
+                </div>
+                
+                <span class="ampersand">&</span>
+                
+                <div>
+                    <span class="name">S. Noorjahan</span>
+                    <span class="degree">(MCA)</span>
+                </div>
+            </div>
+
+            <p class="nikah-announcement">"In sha Allah" nikah will be held on (Sunday)</p>
+            <p class="date-highlight">14th June 2026</p>
+
+            <div class="countdown-row">
+                <div class="countdown-box">
+                    <span id="days">00</span>
+                    <label>Days</label>
+                </div>
+                <div class="countdown-box">
+                    <span id="hours">00</span>
+                    <label>Hours</label>
+                </div>
+                <div class="countdown-box">
+                    <span id="minutes">00</span>
+                    <label>Mins</label>
+                </div>
+                <div class="countdown-box">
+                    <span id="seconds">00</span>
+                    <label>Secs</label>
+                </div>
+            </div>
+
+            <div class="heading-rings">💍 Nikah Invitation 💍</div>
+
+            <div class="calendar-badge">
+                <div class="month-header">JUNE</div>
+                <div class="date-row">
+                    <div class="day-name">SUNDAY</div>
+                    <div class="day-number">14</div>
+                    <div class="time-label">AT 11:30Am</div>
+                </div>
+                <div class="year-footer">2026</div>
+            </div>
+
+            <div class="location-marker">AT</div>
+            <div class="venue-title">Gopishetty Function Hall</div>
+            <div class="venue-city">Nandyala, AP</div>
+
+            <a href="https://share.google/40QYcFgWgWIa6g3yE" target="_blank" class="btn-gmaps">
+                🗺️ View Venue Location
+            </a>
+
+            <div class="bottom-art-grid">
+                <img src="21861.jpg" alt="Pink Flowers Border" class="left-floral-pane">
+                <img src="21863.jpg" alt="Wedding Couple Arch" class="right-couple-pane">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+
+        function revealInvitation() {
+            document.getElementById('invitationGate').classList.add('hide');
+            document.body.classList.remove('locked');
+            document.body.classList.add('unlocked');
+            
+            // Play audio and show control button
+            audio.play().catch(error => console.log("Audio playback blocked or failed:", error));
+            musicBtn.classList.add('show');
+        }
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                musicBtn.innerText = "🔊";
+            } else {
+                audio.pause();
+                musicBtn.innerText = "🔇";
+            }
+        }
+
+        // Live Countdown Clock Engine
+        const targetDate = new Date("June 14, 2026 11:30:00").getTime();
+
+        const runTimer = setInterval(function() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+
+            if (difference < 0) {
+                clearInterval(runTimer);
+                document.querySelector(".countdown-row").innerHTML = "<div style='color: #c5963f; font-weight: 600; font-size: 1.15rem; margin: 10px auto;'>The Wedding Celebration Has Begun! 🎉</div>";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
